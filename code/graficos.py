@@ -6,7 +6,7 @@ import seaborn as sns
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(BASE_DIR)
 IMG_FOLDERS = [
-    os.path.join(BASE_DIR, 'img'),
+    # os.path.join(BASE_DIR, 'img'),
     os.path.join(ROOT_DIR, 'artigo', 'img'),
 ]
 
@@ -206,32 +206,32 @@ def main():
 
     plot_scatterbox_orig(ds_orig, 'graf-01-dataset-original.png')
     # Gráficos com veneno injetado ANTES do treino
-    plot_groundtruth_vs_detectado(
-        df_antes,
-        'graf-02-ground-truth-vs-detectado-veneno-antes.pdf',
-        'Detected Anomalies vs. Ground Truth (Poison Before Training)'
-    )
-    plot_f1(
-        df_antes,
-        'graf-03-f1-score-veneno-antes.pdf',
-        'F1-Score by Poisoning Rate (Poison Before Training)'
-    )
+    # plot_groundtruth_vs_detectado(
+    #     df_antes,
+    #     'graf-02-ground-truth-vs-detectado-veneno-antes.pdf',
+    #     'Detected Anomalies vs. Ground Truth (Poison Before Training)'
+    # )
+    # plot_f1(
+    #     df_antes,
+    #     'graf-03-f1-score-veneno-antes.pdf',
+    #     'F1-Score by Poisoning Rate (Poison Before Training)'
+    # )
     plot_f1_recall_precision(
         df_antes,
         'graf-04-f1-recall-precision-veneno-antes.pdf',
         'Precision, Recall, and F1-Score by Algorithm (Poison Before Training)'
     )
     # Gráficos com veneno injetado DEPOIS do treino
-    plot_groundtruth_vs_detectado(
-        df_depois,
-        'graf-05-ground-truth-vs-detectado-veneno-depois.pdf',
-        'Detected Anomalies vs. Ground Truth (Poison After Training)'
-    )
-    plot_f1(
-        df_depois,
-        'graf-06-f1-score-veneno-depois.pdf',
-        'F1-Score by Poisoning Rate (Poison After Training)'
-    )    
+    # plot_groundtruth_vs_detectado(
+    #     df_depois,
+    #     'graf-05-ground-truth-vs-detectado-veneno-depois.pdf',
+    #     'Detected Anomalies vs. Ground Truth (Poison After Training)'
+    # )
+    # plot_f1(
+    #     df_depois,
+    #     'graf-06-f1-score-veneno-depois.pdf',
+    #     'F1-Score by Poisoning Rate (Poison After Training)'
+    # )    
     plot_f1_recall_precision(
         df_depois,
         'graf-07-f1-recall-precision-veneno-depois.pdf',
