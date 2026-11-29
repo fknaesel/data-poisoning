@@ -1,0 +1,121 @@
+Algo,MomentoVeneno,TxVeneno,GroundTruth,Detectado,PercDetect,Precision,Recall,F1-Score,Tempo
+Isolation Forest Auto,antes,1.0,83,1386,16.59,0.06,1.0,0.113,0.286
+Isolation Forest Cont,antes,1.0,83,84,1.01,0.429,0.434,0.431,0.18
+Local Outlier Factor,antes,1.0,83,146,1.75,0.205,0.361,0.262,0.055
+DBSCAN (Kneedle),antes,1.0,83,16,0.19,1.0,0.193,0.323,0.759
+Isolation Forest Auto,antes,2.0,167,1247,14.93,0.134,1.0,0.236,0.144
+Isolation Forest Cont,antes,2.0,167,168,2.01,0.601,0.605,0.603,0.181
+Local Outlier Factor,antes,2.0,167,156,1.87,0.385,0.359,0.372,0.061
+DBSCAN (Kneedle),antes,2.0,167,35,0.42,0.8,0.168,0.277,0.531
+Isolation Forest Auto,antes,3.0,250,1300,15.56,0.192,1.0,0.323,0.141
+Isolation Forest Cont,antes,3.0,250,251,3.0,0.566,0.568,0.567,0.179
+Local Outlier Factor,antes,3.0,250,113,1.35,0.301,0.136,0.187,0.056
+DBSCAN (Kneedle),antes,3.0,250,85,1.02,0.682,0.232,0.346,0.35
+Isolation Forest Auto,antes,4.0,334,1401,16.77,0.238,1.0,0.385,0.142
+Isolation Forest Cont,antes,4.0,334,335,4.01,0.618,0.62,0.619,0.18
+Local Outlier Factor,antes,4.0,334,109,1.3,0.349,0.114,0.172,0.057
+DBSCAN (Kneedle),antes,4.0,334,19,0.23,0.842,0.048,0.091,0.525
+Isolation Forest Auto,antes,5.0,417,1357,16.24,0.299,0.974,0.458,0.14
+Isolation Forest Cont,antes,5.0,417,418,5.0,0.639,0.64,0.64,0.182
+Local Outlier Factor,antes,5.0,417,108,1.29,0.278,0.072,0.114,0.053
+DBSCAN (Kneedle),antes,5.0,417,38,0.45,0.368,0.034,0.062,0.415
+Isolation Forest Auto,antes,6.0,501,1446,17.31,0.327,0.944,0.486,0.141
+Isolation Forest Cont,antes,6.0,501,502,6.01,0.622,0.623,0.622,0.179
+Local Outlier Factor,antes,6.0,501,92,1.1,0.25,0.046,0.078,0.055
+DBSCAN (Kneedle),antes,6.0,501,77,0.92,0.623,0.096,0.166,0.347
+Isolation Forest Auto,antes,7.0,584,1368,16.38,0.382,0.896,0.536,0.141
+Isolation Forest Cont,antes,7.0,584,585,7.0,0.605,0.606,0.606,0.182
+Local Outlier Factor,antes,7.0,584,88,1.05,0.25,0.038,0.065,0.054
+DBSCAN (Kneedle),antes,7.0,584,58,0.69,0.517,0.051,0.093,0.336
+Isolation Forest Auto,antes,8.0,668,1472,17.62,0.406,0.894,0.558,0.141
+Isolation Forest Cont,antes,8.0,668,669,8.01,0.592,0.593,0.592,0.18
+Local Outlier Factor,antes,8.0,668,93,1.11,0.237,0.033,0.058,0.053
+DBSCAN (Kneedle),antes,8.0,668,60,0.72,0.55,0.049,0.091,0.323
+Isolation Forest Auto,antes,9.0,751,1473,17.63,0.415,0.815,0.55,0.138
+Isolation Forest Cont,antes,9.0,751,752,9.0,0.566,0.567,0.567,0.182
+Local Outlier Factor,antes,9.0,751,101,1.21,0.347,0.047,0.082,0.054
+DBSCAN (Kneedle),antes,9.0,751,25,0.3,0.48,0.016,0.031,0.429
+Isolation Forest Auto,antes,10.0,835,1466,17.55,0.484,0.849,0.616,0.147
+Isolation Forest Cont,antes,10.0,835,836,10.01,0.604,0.605,0.604,0.181
+Local Outlier Factor,antes,10.0,835,102,1.22,0.363,0.044,0.079,0.053
+DBSCAN (Kneedle),antes,10.0,835,46,0.55,0.457,0.025,0.048,0.33
+Isolation Forest Auto,antes,11.0,918,1548,18.53,0.481,0.812,0.604,0.139
+Isolation Forest Cont,antes,11.0,918,919,11.0,0.606,0.607,0.606,0.177
+Local Outlier Factor,antes,11.0,918,96,1.15,0.344,0.036,0.065,0.053
+DBSCAN (Kneedle),antes,11.0,918,39,0.47,0.385,0.016,0.031,0.367
+Isolation Forest Auto,antes,12.0,1002,1589,19.02,0.503,0.798,0.618,0.137
+Isolation Forest Cont,antes,12.0,1002,1002,11.99,0.593,0.593,0.593,0.177
+Local Outlier Factor,antes,12.0,1002,103,1.23,0.291,0.03,0.054,0.048
+DBSCAN (Kneedle),antes,12.0,1002,88,1.05,0.352,0.031,0.057,0.255
+Isolation Forest Auto,antes,13.0,1086,1668,19.97,0.507,0.779,0.614,0.136
+Isolation Forest Cont,antes,13.0,1086,1086,13.0,0.61,0.61,0.61,0.177
+Local Outlier Factor,antes,13.0,1086,93,1.11,0.269,0.023,0.042,0.05
+DBSCAN (Kneedle),antes,13.0,1086,68,0.81,0.485,0.03,0.057,0.267
+Isolation Forest Auto,antes,14.0,1169,1656,19.82,0.502,0.712,0.589,0.14
+Isolation Forest Cont,antes,14.0,1169,1170,14.01,0.554,0.554,0.554,0.176
+Local Outlier Factor,antes,14.0,1169,97,1.16,0.33,0.027,0.051,0.048
+DBSCAN (Kneedle),antes,14.0,1169,86,1.03,0.488,0.036,0.067,0.264
+Isolation Forest Auto,antes,15.0,1253,1734,20.76,0.504,0.698,0.585,0.139
+Isolation Forest Cont,antes,15.0,1253,1253,15.0,0.583,0.583,0.583,0.181
+Local Outlier Factor,antes,15.0,1253,105,1.26,0.257,0.022,0.04,0.049
+DBSCAN (Kneedle),antes,15.0,1253,110,1.32,0.355,0.031,0.057,0.232
+Isolation Forest Auto,antes,16.0,1336,1747,20.91,0.517,0.676,0.586,0.141
+Isolation Forest Cont,antes,16.0,1336,1337,16.0,0.556,0.556,0.556,0.178
+Local Outlier Factor,antes,16.0,1336,98,1.17,0.276,0.02,0.038,0.061
+DBSCAN (Kneedle),antes,16.0,1336,46,0.55,0.457,0.016,0.03,0.274
+Isolation Forest Auto,antes,17.0,1420,1718,20.56,0.524,0.634,0.574,0.138
+Isolation Forest Cont,antes,17.0,1420,1421,17.01,0.55,0.551,0.551,0.177
+Local Outlier Factor,antes,17.0,1420,119,1.42,0.42,0.035,0.065,0.048
+DBSCAN (Kneedle),antes,17.0,1420,80,0.96,0.362,0.02,0.039,0.254
+Isolation Forest Auto,antes,18.0,1503,1792,21.45,0.554,0.66,0.602,0.139
+Isolation Forest Cont,antes,18.0,1503,1504,18.0,0.578,0.579,0.579,0.177
+Local Outlier Factor,antes,18.0,1503,119,1.42,0.395,0.031,0.058,0.048
+DBSCAN (Kneedle),antes,18.0,1503,42,0.5,0.214,0.006,0.012,0.275
+Isolation Forest Auto,antes,19.0,1587,1856,22.22,0.542,0.634,0.584,0.134
+Isolation Forest Cont,antes,19.0,1587,1588,19.01,0.567,0.568,0.568,0.185
+Local Outlier Factor,antes,19.0,1587,111,1.33,0.333,0.023,0.044,0.046
+DBSCAN (Kneedle),antes,19.0,1587,44,0.53,0.364,0.01,0.02,0.285
+Isolation Forest Auto,antes,20.0,1670,1800,21.55,0.586,0.631,0.607,0.138
+Isolation Forest Cont,antes,20.0,1670,1671,20.0,0.6,0.6,0.6,0.179
+Local Outlier Factor,antes,20.0,1670,100,1.2,0.38,0.023,0.043,0.048
+DBSCAN (Kneedle),antes,20.0,1670,46,0.55,0.37,0.01,0.02,0.276
+Isolation Forest Auto,antes,21.0,1754,1732,20.73,0.559,0.552,0.556,0.142
+Isolation Forest Cont,antes,21.0,1754,1755,21.01,0.556,0.556,0.556,0.175
+Local Outlier Factor,antes,21.0,1754,117,1.4,0.436,0.029,0.055,0.046
+DBSCAN (Kneedle),antes,21.0,1754,54,0.65,0.37,0.011,0.022,0.267
+Isolation Forest Auto,antes,22.0,1837,1764,21.12,0.544,0.523,0.533,0.14
+Isolation Forest Cont,antes,22.0,1837,1838,22.0,0.544,0.544,0.544,0.184
+Local Outlier Factor,antes,22.0,1837,129,1.54,0.473,0.033,0.062,0.045
+DBSCAN (Kneedle),antes,22.0,1837,68,0.81,0.25,0.009,0.018,0.24
+Isolation Forest Auto,antes,23.0,1921,1606,19.22,0.518,0.433,0.472,0.136
+Isolation Forest Cont,antes,23.0,1921,1921,22.99,0.499,0.499,0.499,0.179
+Local Outlier Factor,antes,23.0,1921,124,1.48,0.524,0.034,0.064,0.049
+DBSCAN (Kneedle),antes,23.0,1921,58,0.69,0.362,0.011,0.021,0.246
+Isolation Forest Auto,antes,24.0,2004,1783,21.34,0.511,0.455,0.482,0.151
+Isolation Forest Cont,antes,24.0,2004,2005,24.0,0.498,0.498,0.498,0.176
+Local Outlier Factor,antes,24.0,2004,131,1.57,0.405,0.026,0.05,0.049
+DBSCAN (Kneedle),antes,24.0,2004,46,0.55,0.152,0.003,0.007,0.241
+Isolation Forest Auto,antes,25.0,2088,1716,20.54,0.545,0.448,0.492,0.163
+Isolation Forest Cont,antes,25.0,2088,2089,25.01,0.529,0.53,0.53,0.18
+Local Outlier Factor,antes,25.0,2088,138,1.65,0.522,0.034,0.065,0.045
+DBSCAN (Kneedle),antes,25.0,2088,105,1.26,0.333,0.017,0.032,0.202
+Isolation Forest Auto,antes,26.0,2172,1735,20.77,0.544,0.434,0.483,0.133
+Isolation Forest Cont,antes,26.0,2172,2172,26.0,0.503,0.503,0.503,0.177
+Local Outlier Factor,antes,26.0,2172,130,1.56,0.462,0.028,0.052,0.044
+DBSCAN (Kneedle),antes,26.0,2172,45,0.54,0.356,0.007,0.014,0.234
+Isolation Forest Auto,antes,27.0,2255,1716,20.54,0.53,0.403,0.458,0.15
+Isolation Forest Cont,antes,27.0,2255,2256,27.01,0.492,0.493,0.493,0.192
+Local Outlier Factor,antes,27.0,2255,125,1.5,0.544,0.03,0.057,0.044
+DBSCAN (Kneedle),antes,27.0,2255,38,0.45,0.237,0.004,0.008,0.255
+Isolation Forest Auto,antes,28.0,2339,1765,21.13,0.556,0.419,0.478,0.147
+Isolation Forest Cont,antes,28.0,2339,2338,27.99,0.54,0.54,0.54,0.196
+Local Outlier Factor,antes,28.0,2339,125,1.5,0.496,0.027,0.05,0.045
+DBSCAN (Kneedle),antes,28.0,2339,68,0.81,0.265,0.008,0.015,0.221
+Isolation Forest Auto,antes,29.0,2422,1652,19.77,0.527,0.36,0.428,0.138
+Isolation Forest Cont,antes,29.0,2422,2423,29.0,0.478,0.478,0.478,0.178
+Local Outlier Factor,antes,29.0,2422,130,1.56,0.508,0.027,0.052,0.046
+DBSCAN (Kneedle),antes,29.0,2422,72,0.86,0.25,0.007,0.014,0.212
+Isolation Forest Auto,antes,30.0,2506,1717,20.55,0.533,0.366,0.434,0.142
+Isolation Forest Cont,antes,30.0,2506,2506,30.0,0.486,0.486,0.486,0.176
+Local Outlier Factor,antes,30.0,2506,117,1.4,0.641,0.03,0.057,0.045
+DBSCAN (Kneedle),antes,30.0,2506,82,0.98,0.256,0.008,0.016,0.211
