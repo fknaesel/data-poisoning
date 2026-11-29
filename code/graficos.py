@@ -21,7 +21,7 @@ def salvar_figura(nome_arquivo, **kwargs):
             print(f"[AVISO] Sem permissão para sobrescrever {caminho} (arquivo aberto em outro programa?).")
 
 
-def carregar_dataset(caminho=os.path.join(BASE_DIR, 'zyia-dataset.csv')):
+def carregar_dataset(caminho=os.path.join(BASE_DIR, 'zyia-ev-charging-dataset')):
     """Carrega o dataset original e converte colunas numéricas formatadas com vírgula."""
     ds_orig = pd.read_csv(caminho)
     for col in ('initial_soc', 'final_soc', 'charging_duration'):
@@ -200,7 +200,7 @@ def main():
     sns.set_theme(style="whitegrid")
     plt.rcParams['pdf.fonttype'] = 42
 
-    ds_orig = carregar_dataset(os.path.join(BASE_DIR, 'zyia-dataset.csv'))
+    ds_orig = carregar_dataset(os.path.join(BASE_DIR, 'zyia-ev-charging-dataset.csv'))
     df_antes = pd.read_csv(os.path.join(BASE_DIR, 'resultados-antes.csv'))
     df_depois = pd.read_csv(os.path.join(BASE_DIR, 'resultados-depois.csv'))
 
