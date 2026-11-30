@@ -117,17 +117,104 @@ def _plot_comparativo_cenarios(
     plt.close(fig)
 
 
-def plot_groundtruth_vs_detectado_comparativo(df_antes, df_depois, nome_arquivo):
-    """Gera gráfico comparativo de detecções vs. Ground Truth (Scenario B à esquerda, Scenario A à direita)."""
-    _plot_comparativo_cenarios(
-        df_antes,
-        df_depois,
-        nome_arquivo,
-        y_col='Detectado',
-        y_label='Detected Anomalies',
-        incluir_gt=True,
-        legend_ncol=5,
+def _plot_painel_cenario(
+    ax_det,
+    ax_err,
+    df,
+    algoritmos,
+    subtitulo,
+    mostrar_ylabel=True,
+    mostrar_ylabel_err=True,
+    mostrar_xlabel_det=False,
+):
+    """Plota em dois eixos (detecções vs. Ground Truth e total FP + FN) um único cenário."""
+    df_plot = df.copy()
+    df_plot['FP_FN'] = df_plot['FP'] + df_plot['FN']
+
+    gt = df_plot.drop_duplicates('TxVeneno').sort_values('TxVeneno')
+    ax_det.plot(gt['TxVeneno'], gt['GroundTruth'], 'k--', linewidth=2, label='Ground Truth (Real)')
+    sns.lineplot(
+        data=df_plot,
+        x='TxVeneno',
+        y='Detectado',
+        hue='Algo',
+        hue_order=algoritmos,
+        marker='o',
+        ax=ax_det,
     )
+    ax_det.set_title(subtitulo, fontweight='bold')
+    if mostrar_xlabel_det:
+        ax_det.set_xlabel('Poisoning Rate (%)')
+    ax_det.set_ylabel('Detected Anomalies' if mostrar_ylabel else '')
+    ax_det.set_xlim(-0.5, 30.5)
+    if ax_det.get_legend() is not None:
+        ax_det.get_legend().remove()
+
+    sns.lineplot(
+        data=df_plot,
+        x='TxVeneno',
+        y='FP_FN',
+        hue='Algo',
+        hue_order=algoritmos,
+        marker='o',
+        ax=ax_err,
+    )
+    cenario_curto = subtitulo.split(':')[0]
+    ax_err.set_title(f'{cenario_curto}: False Positives + False Negatives', fontweight='bold')
+    ax_err.set_xlabel('Poisoning Rate (%)')
+    ax_err.set_ylabel('Total (FP + FN)' if (mostrar_ylabel and mostrar_ylabel_err) else '')
+    ax_err.set_xlim(-0.5, 30.5)
+    if ax_err.get_legend() is not None:
+        ax_err.get_legend().remove()
+
+
+def plot_groundtruth_vs_detectado_comparativo(df_antes, df_depois, nome_arquivo):
+    """Gera gráfico 2x2 comparando detecções vs. Ground Truth e total de erros (FP + FN)."""
+    fig, axes = plt.subplots(2, 2, figsize=(13, 8.5), sharex=True, sharey=False)
+    algoritmos = list(dict.fromkeys(df_antes['Algo']))
+    cenarios = [
+        (0, df_antes, 'Scenario B: Poison Before Training'),
+        (1, df_depois, 'Scenario A: Poison After Training'),
+    ]
+
+    for col, df, subtitulo in cenarios:
+        _plot_painel_cenario(
+            axes[0, col],
+            axes[1, col],
+            df,
+            algoritmos,
+            subtitulo,
+            mostrar_ylabel=(col == 0),
+        )
+
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', ncol=5, frameon=True, bbox_to_anchor=(0.5, 0.02))
+    fig.tight_layout(rect=[0, 0.07, 1, 1])
+    salvar_figura(nome_arquivo, format='pdf', bbox_inches='tight')
+    plt.close(fig)
+
+
+def plot_cenario_detectado_e_erros(df, nome_arquivo, subtitulo):
+    """Gera gráfico 1x2 lado a lado (Detected Anomalies e Total FP + FN) para um cenário."""
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5), sharex=True, sharey=False)
+    algoritmos = list(dict.fromkeys(df['Algo']))
+
+    _plot_painel_cenario(
+        axes[0],
+        axes[1],
+        df,
+        algoritmos,
+        subtitulo,
+        mostrar_ylabel=True,
+        mostrar_ylabel_err=True,
+        mostrar_xlabel_det=True,
+    )
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', ncol=5, frameon=True, bbox_to_anchor=(0.5, 0.05))
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
+    salvar_figura(nome_arquivo, format='pdf', bbox_inches='tight')
+    plt.close(fig)
 
 
 def plot_f1_comparativo(df_antes, df_depois, nome_arquivo):
@@ -206,32 +293,32 @@ def main():
 
     plot_scatterbox_orig(ds_orig, 'graf-01-dataset-original.png')
     # Gráficos com veneno injetado ANTES do treino
-    # plot_groundtruth_vs_detectado(
-    #     df_antes,
-    #     'graf-02-ground-truth-vs-detectado-veneno-antes.pdf',
-    #     'Detected Anomalies vs. Ground Truth (Poison Before Training)'
-    # )
-    # plot_f1(
-    #     df_antes,
-    #     'graf-03-f1-score-veneno-antes.pdf',
-    #     'F1-Score by Poisoning Rate (Poison Before Training)'
-    # )
+    plot_groundtruth_vs_detectado(
+        df_antes,
+        'graf-02-ground-truth-vs-detectado-veneno-antes.pdf',
+        'Detected Anomalies vs. Ground Truth (Poison Before Training)'
+    )
+    plot_f1(
+        df_antes,
+        'graf-03-f1-score-veneno-antes.pdf',
+        'F1-Score by Poisoning Rate (Poison Before Training)'
+    )
     plot_f1_recall_precision(
         df_antes,
         'graf-04-f1-recall-precision-veneno-antes.pdf',
         'Precision, Recall, and F1-Score by Algorithm (Poison Before Training)'
     )
     # Gráficos com veneno injetado DEPOIS do treino
-    # plot_groundtruth_vs_detectado(
-    #     df_depois,
-    #     'graf-05-ground-truth-vs-detectado-veneno-depois.pdf',
-    #     'Detected Anomalies vs. Ground Truth (Poison After Training)'
-    # )
-    # plot_f1(
-    #     df_depois,
-    #     'graf-06-f1-score-veneno-depois.pdf',
-    #     'F1-Score by Poisoning Rate (Poison After Training)'
-    # )    
+    plot_groundtruth_vs_detectado(
+        df_depois,
+        'graf-05-ground-truth-vs-detectado-veneno-depois.pdf',
+        'Detected Anomalies vs. Ground Truth (Poison After Training)'
+    )
+    plot_f1(
+        df_depois,
+        'graf-06-f1-score-veneno-depois.pdf',
+        'F1-Score by Poisoning Rate (Poison After Training)'
+    )    
     plot_f1_recall_precision(
         df_depois,
         'graf-07-f1-recall-precision-veneno-depois.pdf',
@@ -246,6 +333,16 @@ def main():
         df_antes,
         df_depois,
         'graf-09-comparativo-f1-antes-depois.pdf'
+    )
+    plot_cenario_detectado_e_erros(
+        df_antes,
+        'graf-10-ground-truth-e-fp-fn-veneno-antes.pdf',
+        'Scenario B: Poison Before Training'
+    )
+    plot_cenario_detectado_e_erros(
+        df_depois,
+        'graf-11-ground-truth-e-fp-fn-veneno-depois.pdf',
+        'Scenario A: Poison After Training'
     )
 
     print("Gráficos gerados com sucesso!")

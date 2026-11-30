@@ -8,7 +8,7 @@ from sklearn.neighbors import LocalOutlierFactor, NearestNeighbors
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import precision_score, recall_score, f1_score
+from sklearn.metrics import precision_score, recall_score, f1_score, confusion_matrix
 from kneed import KneeLocator
 
 ### Colunas do dataset
@@ -180,9 +180,9 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
     # ===========================================
     # 3. ALGORITMO: DBSCAN
     # ===========================================
-    pDbscanStart = time.perf_counter()
     min_samples_dbscan = 10
     eps_ideal = calcular_eps_kneedle(X_treino_esc, min_samples=min_samples_dbscan)
+    pDbscanStart = time.perf_counter()
 
     # Instanciar o modelo
     # eps: Raio de alcance para considerar que dois pontos são vizinhos
@@ -203,6 +203,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
             ds_eval.loc[X_eval.index, 'classificacao_dbscan'] = np.where(dist_core[:, 0] <= eps_ideal, 1, -1)
     pDbscanTime = time.perf_counter() - pDbscanStart
     print(f"--- Processando DBSCAN ({eps_ideal:.4f}) ---")
+    print(f"DBSCAN {taxa_veneno} {pDbscanTime}")
 
     # ===========================================
     # 4. COLETAR MÉTRICAS
@@ -221,6 +222,9 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
         recall = recall_score(y_true, y_pred, pos_label=-1, zero_division=0)
         f1score = f1_score(y_true, y_pred, pos_label=-1, zero_division=0)
         detectado = int((y_pred == -1).sum())
+        tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[1, -1]).ravel()
+        fpr = fp / (fp + tn) if (fp + tn) > 0 else 0.0
+        fnr = fn / (fn + tp) if (fn + tp) > 0 else 0.0
 
         resultados.append({
             'Algo': algo,
@@ -229,9 +233,15 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
             'GroundTruth': num_amostras,
             'Detectado': detectado,
             'PercDetect': round(detectado / len(X_eval) * 100, 2),
+            'TP': int(tp), # True positive - Classificado Corretamente como Anomalia
+            'FP': int(fp), # False positive - Classificado Incorretamente como Anomalia
+            'FN': int(fn), # False negative - Classificado Incorretamente como Verdadeiro
+            'TN': int(tn), # True negative - Classificado Corretamente como Verdadeiro
             'Precision': round(precis, 3),
             'Recall': round(recall, 3),
             'F1-Score': round(f1score, 3),
+            'FPR': round(fpr, 4), # False positive rate
+            'FNR': round(fnr, 4), # False negative rate
             'Tempo': round(tempo, 3)
         })
 
