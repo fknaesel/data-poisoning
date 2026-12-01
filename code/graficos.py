@@ -1,5 +1,6 @@
 import os
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import pandas as pd
 import seaborn as sns
 
@@ -281,6 +282,163 @@ def plot_f1_recall_precision(df, nome_arquivo, titulo):
     plt.close(fig)
 
 
+ROTULOS_CURTOS = {
+    'Isolation Forest Auto': 'IF Auto',
+    'Isolation Forest Cont': 'IF Cont',
+    'Local Outlier Factor': 'LOF',
+    'DBSCAN (Kneedle)': 'DBSCAN',
+}
+
+
+def _plot_boxplot_eixo(
+    ax,
+    df,
+    y_col,
+    algoritmos,
+    paleta,
+    mostrar_xticklabels=True,
+    ylim=(-0.04, 1.15),
+    fmt='.2f',
+):
+    """Desenha boxplot (min-max nos bigodes, média marcada, pontos e anotação μ±σ)."""
+    sns.boxplot(
+        data=df,
+        x='Algo',
+        y=y_col,
+        order=algoritmos,
+        hue='Algo',
+        hue_order=algoritmos,
+        palette=paleta,
+        legend=False,
+        whis=(0, 100),
+        width=0.52,
+        showmeans=True,
+        meanprops={
+            'marker': 'D',
+            'markerfacecolor': 'white',
+            'markeredgecolor': 'black',
+            'markersize': 5.5,
+            'zorder': 5,
+        },
+        boxprops={'alpha': 0.72, 'linewidth': 1.2},
+        whiskerprops={'linewidth': 1.2},
+        capprops={'linewidth': 1.2},
+        medianprops={'color': 'black', 'linewidth': 1.6},
+        ax=ax,
+    )
+    sns.stripplot(
+        data=df,
+        x='Algo',
+        y=y_col,
+        order=algoritmos,
+        color='#222222',
+        alpha=0.32,
+        size=3.2,
+        jitter=0.14,
+        zorder=3,
+        ax=ax,
+    )
+
+    deslocamento = (ylim[1] - ylim[0]) * 0.03
+    for idx, algo in enumerate(algoritmos):
+        vals = df.loc[df['Algo'] == algo, y_col]
+        media = vals.mean()
+        dp = vals.std(ddof=1)
+        max_v = vals.max()
+        ax.text(
+            idx,
+            max_v + deslocamento,
+            f'{media:{fmt}}±{dp:{fmt}}',
+            ha='center',
+            va='bottom',
+            fontsize=8.5,
+            color='#222222',
+        )
+
+    ax.set_ylim(*ylim)
+    ax.set_xlabel('')
+    if mostrar_xticklabels:
+        ax.set_xticks(range(len(algoritmos)))
+        ax.set_xticklabels([ROTULOS_CURTOS.get(a, a) for a in algoritmos])
+    else:
+        ax.set_xticklabels([])
+
+
+def _legenda_boxplot(fig, y_pos=0.02):
+    """Adiciona legenda explicativa dos elementos do boxplot."""
+    itens = [
+        Line2D([0], [0], color='black', linewidth=1.6, label='Median'),
+        Line2D([0], [0], marker='D', color='w', markerfacecolor='white',
+               markeredgecolor='black', markersize=6, label='Mean (μ)'),
+        Line2D([0], [0], color='#444444', linewidth=1.2, label='Whiskers: Min–Max (μ±σ above)'),
+        Line2D([0], [0], marker='o', color='w', markerfacecolor='#222222',
+               alpha=0.5, markersize=5, label='30 Poisoning Rates (1%–30%)'),
+    ]
+    fig.legend(handles=itens, loc='lower center', ncol=4, frameon=True, bbox_to_anchor=(0.5, y_pos))
+
+
+def plot_boxplot_f1_comparativo(df_antes, df_depois, nome_arquivo):
+    """Gera boxplot 1x2 comparando F1-Score (Scenario B vs Scenario A) com média, DP e min-max."""
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.2), sharex=True, sharey=True)
+    algoritmos = list(dict.fromkeys(df_antes['Algo']))
+    paleta = sns.color_palette(n_colors=len(algoritmos))
+
+    cenarios = [
+        (axes[0], df_antes, 'Scenario B: Poison Before Training'),
+        (axes[1], df_depois, 'Scenario A: Poison After Training'),
+    ]
+    for i, (ax, df, subtitulo) in enumerate(cenarios):
+        _plot_boxplot_eixo(ax, df, 'F1-Score', algoritmos, paleta, mostrar_xticklabels=True)
+        ax.set_title(subtitulo, fontweight='bold')
+        ax.set_ylabel('F1-Score' if i == 0 else '')
+
+    _legenda_boxplot(fig, y_pos=0.03)
+    fig.tight_layout(rect=[0, 0.10, 1, 1])
+    salvar_figura(nome_arquivo, format='pdf', bbox_inches='tight')
+    plt.close(fig)
+
+
+def plot_boxplot_fpr_fnr_comparativo(df_antes, df_depois, nome_arquivo):
+    """Gera boxplot 2x2 comparando FPR (topo) e FNR (base) nos Cenários B e A."""
+    fig, axes = plt.subplots(2, 2, figsize=(13, 8.5), sharex=True, sharey='row')
+    algoritmos = list(dict.fromkeys(df_antes['Algo']))
+    paleta = sns.color_palette(n_colors=len(algoritmos))
+
+    cenarios = [
+        (0, df_antes, 'Scenario B: Poison Before Training'),
+        (1, df_depois, 'Scenario A: Poison After Training'),
+    ]
+    metricas = [
+        (0, 'FPR', 'False Positive Rate (FPR)', (-0.015, 0.27), '.3f'),
+        (1, 'FNR', 'False Negative Rate (FNR)', (-0.04, 1.15), '.2f'),
+    ]
+
+    for col, df, subtitulo in cenarios:
+        for row, col_metrica, y_label, ylim, fmt in metricas:
+            ax = axes[row, col]
+            _plot_boxplot_eixo(
+                ax,
+                df,
+                col_metrica,
+                algoritmos,
+                paleta,
+                mostrar_xticklabels=(row == 1),
+                ylim=ylim,
+                fmt=fmt,
+            )
+            cenario_curto = subtitulo.split(':')[0]
+            if row == 0:
+                ax.set_title(subtitulo, fontweight='bold')
+            else:
+                ax.set_title(f'{cenario_curto}: False Negative Rate', fontweight='bold')
+            ax.set_ylabel(y_label if col == 0 else '')
+
+    _legenda_boxplot(fig, y_pos=0.02)
+    fig.tight_layout(rect=[0, 0.07, 1, 1])
+    salvar_figura(nome_arquivo, format='pdf', bbox_inches='tight')
+    plt.close(fig)
+
+
 def main():
     for pasta in IMG_FOLDERS:
         os.makedirs(pasta, exist_ok=True)
@@ -343,6 +501,16 @@ def main():
         df_depois,
         'graf-11-ground-truth-e-fp-fn-veneno-depois.pdf',
         'Scenario A: Poison After Training'
+    )
+    plot_boxplot_f1_comparativo(
+        df_antes,
+        df_depois,
+        'graf-12-boxplot-f1-comparativo.pdf'
+    )
+    plot_boxplot_fpr_fnr_comparativo(
+        df_antes,
+        df_depois,
+        'graf-13-boxplot-fpr-fnr-comparativo.pdf'
     )
 
     print("Gráficos gerados com sucesso!")

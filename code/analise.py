@@ -98,15 +98,15 @@ def calcular_eps_kneedle(X_escalonado, min_samples=10):
     return max(eps, 1e-6)
 
 
-def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
+def executa_experimento(ds_orig, taxa_veneno, mVeneno):
     # ===========================================
     #                     PREPARAÇÃO
     # ===========================================
-    print(f"--- Processando Preparacao (veneno: {momento_veneno}) ---")
+    print(f"--- Processando Preparacao (veneno: {mVeneno}) ---")
     # Remove nulos antes da divisão e da injeção de veneno para manter alinhamento de índices e ground truth
     ds_base = ds_orig.dropna(subset=FEATURES)
 
-    if momento_veneno == 'antes':
+    if mVeneno == 'antes':
         # Treino e avaliação usam os dados já envenenados
         ds_eval, num_amostras = injetar_veneno(ds_base, taxa_veneno)
         X_treino = preparar_features(ds_eval)
@@ -121,7 +121,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
     # Normalização dos dados (ajustada apenas sobre X_treino)
     scaler = StandardScaler()
     X_treino_esc = scaler.fit_transform(X_treino)
-    X_eval_esc = X_treino_esc if momento_veneno == 'antes' else scaler.transform(X_eval)
+    X_eval_esc = X_treino_esc if mVeneno == 'antes' else scaler.transform(X_eval)
 
     # ===========================================
     # 1. ALGORITMO: ISOLATION FOREST - AUTO
@@ -141,7 +141,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
     # ===========================================
     print("--- Processando Isolation Forest - Cont ---")
     pIfContStart = time.perf_counter()
-    if momento_veneno == 'antes':
+    if mVeneno == 'antes':
         modelo_if_cont = IsolationForest(
             n_estimators=100,
             random_state=77,
@@ -167,7 +167,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
     # ===========================================
     print("--- Processando Local Outlier Factor ---")
     pLofStart = time.perf_counter()
-    if momento_veneno == 'antes':
+    if mVeneno == 'antes':
         modelo_lof = LocalOutlierFactor(n_neighbors=20)
         ds_eval.loc[X_eval.index, 'classificacao_lof'] = modelo_lof.fit_predict(X_treino_esc)
     else:
@@ -190,7 +190,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
     modelo_dbscan = DBSCAN(eps=eps_ideal, min_samples=min_samples_dbscan)
     modelo_dbscan.fit(X_treino_esc)
 
-    if momento_veneno == 'antes':
+    if mVeneno == 'antes':
         labels_dbscan = modelo_dbscan.labels_
         ds_eval.loc[X_eval.index, 'classificacao_dbscan'] = np.where(labels_dbscan >= 0, 1, -1)
     else:
@@ -228,7 +228,7 @@ def executa_experimento(ds_orig, taxa_veneno, momento_veneno):
 
         resultados.append({
             'Algo': algo,
-            'MomentoVeneno': momento_veneno,
+            'mVeneno': mVeneno,
             'TxVeneno': round(taxa_veneno * 100, 2),
             'GroundTruth': num_amostras,
             'Detectado': detectado,
